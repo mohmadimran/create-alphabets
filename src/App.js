@@ -1,25 +1,53 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
-function App() {
+const App = () => {
+  const [text, setText] = useState("");
+
+  const alphabets = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+  const handleBackspace = () => {
+    setText((prev) => prev.slice(0, -1));
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div style={{ textAlign: "center", marginTop: "40px" }}>
+      <h1>Alphabet Buttons</h1>
+      <p>Click letters</p>
+
+      <div style={{ marginBottom: "20px", fontSize: "24px" }} className="output">
+        {text}
+      </div>
+
+      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", justifyContent: "center" }}>
+        {alphabets.map((letter) => (
+          <button
+            key={letter}
+            className="key"
+            onClick={() => setText((t) => t + letter)}
+            style={{
+              padding: "10px 14px",
+              fontSize: "18px",
+              cursor: "pointer",
+            }}
+          >
+            {letter}
+          </button>
+        ))}
+
+        <button
+          onClick={handleBackspace}
+          style={{
+            padding: "10px 14px",
+            fontSize: "18px",
+            cursor: "pointer",
+            backgroundColor: "#f88",
+          }}
         >
-          Learn React
-        </a>
-      </header>
+          Backspace
+        </button>
+      </div>
     </div>
   );
-}
+};
 
 export default App;
